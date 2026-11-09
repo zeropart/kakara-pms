@@ -1,0 +1,27 @@
+# Throwaway end-to-end stack: own project, temp database, no published ports. Never touches live data.
+name: kakara-pms-e2e
+services:
+  app:
+    image: kakara-pms:e2e
+    build: { context: ../.., target: base }
+    environment:
+      SECRET_KEY: e2e-secret-key-e2e-secret-key-e2e-secret-key-0000
+      INITIAL_ADMIN_PASSWORD: e2e-admin-pass
+      DATA_DIR: /data
+      TZ: Asia/Dhaka
+    tmpfs: [/data]
+    volumes:
+      - ${MEDEX_DIR:-/opt/kakara-pms/data/medex}:/medex:ro
+      - ./seed.json:/seed.json:ro
+    command: ["sh", "-c", "python -m scripts.load_medex --zip /medex/BDDrugBank_v1.0.0_zenodo.zip && python -m scripts.import_visits /seed.json && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=3)"]
+      interval: 3s
+      retries: 60
+  e2e:
+    image: mcr.microsoft.com/playwright/python:v1.49.0-jammy
+    depends_on: { app: { condition: service_healthy } }
+    environment: { BASE_URL: "http://app:8000", HOME: /tmp }
+    working_dir: /e2e
+    volumes: [".:/e2e", "./out:/out"]
+    command: ["sh", "-c", "pip install -q pytest==8.3.4 pytest-playwright==0.6.2 playwright==1.49.0 && pytest -q -p no:cacheprovider --browser chromium --output /out test_e2e.py"]

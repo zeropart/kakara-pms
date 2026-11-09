@@ -1,0 +1,53 @@
+# Production stack. Works with rootful Docker (app runs as user "kakara") or rootless Docker.
+name: kakara-pms
+# Port: Kakara owns 3500-3599. Bound to the Tailscale IP + localhost only (no public exposure).
+services:
+  app:
+    image: kakara-pms:${RELEASE:-dev}
+    build: { context: ., target: base, args: { RELEASE: "${RELEASE:-dev}" } }
+    container_name: kakara-pms-app
+    user: "${APP_UID:-0}:${APP_GID:-0}"   # rootful: unprivileged "kakara"; rootless: 0 = the docker user
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      BACKUP_DIR: /backups
+      TZ: Asia/Dhaka
+    volumes:
+      - ${DATA_PATH:-./data}:/data
+      - ${BACKUP_PATH:-./backups}:/backups
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${APP_PORT:-3500}:8000"
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: always
+    networks: [kakara]
+
+  # one-shot jobs: docker compose run --rm backup | docker compose run --rm tools python -m scripts.load_medex
+  backup:
+    image: kakara-pms:${RELEASE:-dev}
+    profiles: [jobs]
+    user: "${APP_UID:-0}:${APP_GID:-0}"   # rootful: unprivileged "kakara"; rootless: 0 = the docker user
+    env_file: .env
+    environment: { DATA_DIR: /data, BACKUP_DIR: /backups, TZ: Asia/Dhaka }
+    volumes:
+      - ${DATA_PATH:-./data}:/data
+      - ${BACKUP_PATH:-./backups}:/backups
+    command: ["python", "-m", "scripts.backup"]
+    networks: [kakara]
+
+  tools:
+    image: kakara-pms:${RELEASE:-dev}
+    profiles: [jobs]
+    user: "${APP_UID:-0}:${APP_GID:-0}"   # rootful: unprivileged "kakara"; rootless: 0 = the docker user
+    env_file: .env
+    environment: { DATA_DIR: /data, BACKUP_DIR: /backups, TZ: Asia/Dhaka }
+    volumes:
+      - ${DATA_PATH:-./data}:/data
+      - ${BACKUP_PATH:-./backups}:/backups
+    networks: [kakara]
+
+networks:
+  kakara:
+    name: kakara-pms-net

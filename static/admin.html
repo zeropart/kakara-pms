@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kakara VHP · Admin</title>
+<link rel="icon" href="/static/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/styles.css?v=__V__">
+</head>
+<body>
+<div class="admin-wrap" id="adm" hidden>
+  <div class="ch"><div><h1>Administration</h1><div class="sub">Users and doctors' e-signatures, prescription settings, advice presets and the audit log. Patient screens are not available to the admin account.</div></div>
+    <div class="ch-right"><span class="meta" id="who"></span><button class="btn sm ghost theme" type="button" id="themeBtn"></button><button class="btn sm" type="button" id="logoutBtn">Sign out</button></div></div>
+
+  <div class="pane"><div class="pane-h"><h2>Prescription settings</h2><span class="sub">Printed on every prescription</span></div>
+    <div class="pane-b"><form id="setForm" novalidate>
+      <div class="grid g3" style="margin-top:0">
+        <div class="field"><label for="s-vhp">VHP name</label><input id="s-vhp" maxlength="80"></div>
+        <div class="field"><label for="s-dn">Default doctor name (used if the prescriber has none)</label><input id="s-dn" maxlength="120" placeholder="Dr. …"></div>
+        <div class="field"><label for="s-dq">Qualification</label><input id="s-dq" maxlength="200" placeholder="MBBS, …"></div>
+      </div>
+      <div class="actions"><button class="btn primary" type="submit">Save settings</button></div>
+    </form></div></div>
+
+  <div class="pane"><div class="pane-h"><h2>Users</h2><span class="sub">Doctor and medical assistant accounts. Deactivating or resetting a password signs that user out.</span></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Username</th><th>Role</th><th>Display name</th><th>Qualification</th><th>E-signature</th><th>Active</th><th>New password</th><th></th></tr></thead><tbody id="users"></tbody></table></div>
+    <div class="pane-b"><div class="sec">Add a user</div><form id="newUser" novalidate>
+      <div class="grid g4" style="margin-top:0">
+        <div class="field"><label for="n-u">Username</label><input id="n-u" maxlength="64" autocapitalize="off" placeholder="lowercase"></div>
+        <div class="field"><label for="n-r">Role</label><select id="n-r"><option value="doctor">Doctor</option><option value="assistant">Medical assistant</option></select></div>
+        <div class="field"><label for="n-d">Display name</label><input id="n-d" maxlength="120"></div>
+        <div class="field"><label for="n-p">Password (8+ characters)</label><input id="n-p" type="password" autocomplete="new-password" maxlength="200"></div>
+      </div>
+      <div class="grid g2">
+        <div class="field"><label for="n-q">Qualification (doctor)</label><input id="n-q" maxlength="200" placeholder="MBBS, FCPS (Medicine)"></div>
+        <div class="field" id="n-sig-wrap"><label for="n-sig">E-signature (doctor) — PNG or JPEG, max 300 KB, printed on the prescription</label><input id="n-sig" type="file" accept="image/png,image/jpeg"><img id="n-sig-prev" class="sig-prev" alt="" hidden></div>
+      </div>
+      <div class="err" id="nuErr" hidden></div>
+      <div class="actions"><button class="btn primary" type="submit">Create user</button></div>
+    </form></div></div>
+
+  <div class="pane"><div class="pane-h"><h2>Advice presets</h2><span class="sub">English is shown to the doctor; Bangla prints on the prescription. Removing a row deactivates it (old prescriptions still print it).</span></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Key</th><th>English</th><th>Bangla</th><th>Active</th><th></th></tr></thead><tbody id="adv"></tbody></table></div>
+    <div class="pane-b"><div class="err" id="advErr" hidden></div><div class="actions"><button class="btn" type="button" id="advAdd">Add row</button><button class="btn primary" type="button" id="advSave">Save presets</button></div></div></div>
+
+  <div class="pane"><div class="pane-h"><h2>Audit log</h2><span class="sub" id="auditSub"></span></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead><tbody id="audit"></tbody></table></div>
+    <div class="pane-b"><div class="actions"><button class="btn sm" type="button" id="auPrev">Newer</button><button class="btn sm" type="button" id="auNext">Older</button></div></div></div>
+
+  <div class="pane"><div class="pane-h"><h2>Your account</h2><span class="sub">Change the admin password</span></div>
+    <div class="pane-b"><form id="pwForm" novalidate><div class="grid g3" style="margin-top:0">
+      <div class="field"><label for="pw-c">Current password</label><input id="pw-c" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="pw-n">New password (8+ characters)</label><input id="pw-n" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="pw-n2">Repeat new password</label><input id="pw-n2" type="password" autocomplete="new-password"></div>
+    </div><div class="err" id="pwErr" hidden></div><div class="actions"><button class="btn primary" type="submit">Change password</button></div></form></div></div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/static/admin.js?v=__V__"></script>
+</body>
+</html>

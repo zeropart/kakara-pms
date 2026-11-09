@@ -1,0 +1,16 @@
+[Unit]
+Description=Kakara VHP PMS (docker compose: app container)
+After=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/kakara-pms/current
+EnvironmentFile=/opt/kakara-pms/release.env
+# The container itself restarts on crash (restart: always); this unit brings it up at boot and on start/stop.
+ExecStart=/usr/bin/env DOCKER_HOST=unix://%t/docker.sock /usr/bin/docker compose --env-file /opt/kakara-pms/.env --env-file /opt/kakara-pms/release.env -f /opt/kakara-pms/current/compose.yaml up -d app
+ExecStop=/usr/bin/env DOCKER_HOST=unix://%t/docker.sock /usr/bin/docker compose --env-file /opt/kakara-pms/.env --env-file /opt/kakara-pms/release.env -f /opt/kakara-pms/current/compose.yaml stop app
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

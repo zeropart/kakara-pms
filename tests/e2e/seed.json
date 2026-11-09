@@ -1,0 +1,7 @@
+{"source": "e2e fixture (fictional patient)",
+ "patients": [
+  {"code": "E2E-0001", "phone": "01555000001", "name": "Testa Seedwala", "age": 50, "sex": "F", "height_cm": 150, "weight_kg": 60, "history": "Fictional test patient",
+   "visits": [{"date": "2026-01-10", "serial": 1, "status": "printed", "complaint": "Old visit", "bp": "120/80",
+     "checks": {}, "diagnosis": "Old diagnosis", "investigations": ["CBC"], "advice_keys": ["regular"], "advice_text": "", "follow_up": "1 month",
+     "meds": [{"name": "Tab. Seedmed", "dose": "10 mg", "freq": "1+0+0", "timing": "After meal", "days": "30"}]}]}
+ ]}

@@ -1,0 +1,8 @@
+[Unit]
+Description=Kakara VHP PMS nightly encrypted backup (local + Convex)
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/kakara-pms/current
+ExecStart=/usr/bin/env DOCKER_HOST=unix://%t/docker.sock /usr/bin/docker compose --env-file /opt/kakara-pms/.env --env-file /opt/kakara-pms/release.env -f /opt/kakara-pms/current/compose.yaml run --rm -T backup

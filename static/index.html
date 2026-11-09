@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kakara VHP · Patient management</title>
+<link rel="icon" href="/static/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/static/styles.css?v=__V__">
+</head>
+<body>
+
+<div class="login" id="login" hidden>
+  <div class="login-brand"><div class="inner">
+    <div class="wordmark"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M8.5 12h2l1.2-2.5 1.6 5 1.2-2.5h1.5"/></svg></span>icddr,b VHP</div>
+    <h1 data-i="Patient management system">Patient management system</h1>
+    <p class="tag" data-i="Sign in with your role to open your workspace.">Sign in with your role to open your workspace.</p>
+    <ol class="flow">
+      <li><div><b data-i="Check in">Check in</b> <span data-i="Phone lookup, registration, serial number">Phone lookup, registration, serial number</span></div></li>
+      <li><div><b data-i="Doctor">Doctor</b> <span data-i="Prescription and investigations">Prescription and investigations</span></div></li>
+      <li><div><b data-i="Print and records">Print and records</b> <span data-i="Prescription print, visit history by date">Prescription print, visit history by date</span></div></li>
+    </ol>
+  </div></div>
+  <form class="login-form" id="loginForm" novalidate>
+    <div class="login-tools"><button class="btn sm ghost" type="button" data-act="lang" id="langBtnLogin"></button><button class="btn sm ghost theme" type="button" data-act="theme" id="themeBtnLogin"></button></div>
+    <div class="inner">
+    <h2 data-i="Sign in">Sign in</h2>
+    <p class="lead" data-i="Sign in with your username and password.">Sign in with your username and password.</p>
+    <div class="field"><label for="l-user" data-i="Username">Username</label><input id="l-user" autocomplete="username" autocapitalize="off"></div>
+    <div class="field"><label for="l-pass" data-i="Password">Password</label><input id="l-pass" type="password" autocomplete="current-password"></div>
+    <div class="err" id="loginErr" hidden></div>
+    <button class="btn primary" type="submit" data-i="Sign in">Sign in</button>
+  </div></form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="side-brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M8.5 12h2l1.2-2.5 1.6 5 1.2-2.5h1.5"/></svg></span><span>icddr,b VHP<small id="vhpSide">Kakara</small></span></div>
+    <div class="role-tag" id="roleTag"></div>
+    <nav class="nav" id="nav" aria-label="Workspace"></nav>
+    <div class="side-user"><span class="avatar" id="avatar"></span><div class="min0"><div class="n" id="userName"></div><div class="t" id="userTitle"></div></div><button type="button" id="logoutBtn" data-i="Sign out">Sign out</button></div>
+  </aside>
+  <div class="content">
+    <div class="ch"><div><h1 id="pageTitle"></h1><div class="sub" id="pageSub"></div></div><div class="ch-right"><button class="btn sm ghost" type="button" data-act="lang" id="langBtnApp"></button><button class="btn sm ghost theme" type="button" data-act="theme" id="themeBtnApp"></button></div></div>
+    <div class="board" id="board"></div>
+
+    <section class="view" id="view-desk" hidden>
+      <div class="ws">
+        <div class="pane">
+          <div class="pane-h"><h2 data-i="Check-in">Check-in</h2><button type="button" class="help" data-help="checkin" aria-expanded="false">?</button><span class="sub" data-i="Search by phone or name, then register or confirm">Search by phone or name, then register or confirm</span></div>
+          <div class="pane-b">
+            <form id="lookupForm" class="lookup" novalidate>
+              <div class="field"><label for="phoneIn"><span data-i="Patient phone or name">Patient phone or name</span><button type="button" class="help" data-help="phone" aria-expanded="false">?</button></label><input id="phoneIn" placeholder="01XXXXXXXXX / Rahima" autocomplete="off" maxlength="80"></div>
+              <button class="btn primary" type="submit" data-i="Search">Search</button>
+            </form>
+            <p class="hint" data-ih="hint_desk"></p>
+            <div id="lookupResult"></div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="pane-h"><h2 data-i="Today's patients">Today's patients</h2><button type="button" class="help" data-help="queue" aria-expanded="false">?</button><span class="sub" id="deskDate"></span></div>
+          <ul class="qlist" id="deskQueue"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-doctor" hidden>
+      <div class="ws doc">
+        <div class="pane">
+          <div class="pane-h"><h2 data-i="Forwarded to you">Forwarded to you</h2><button type="button" class="help" data-help="forwarded" aria-expanded="false">?</button><span class="sub" id="docSub"></span></div>
+          <ul class="qlist" id="docQueue"></ul>
+        </div>
+        <div class="pane">
+          <div class="pane-h"><h2 data-i="Consultation">Consultation</h2><span class="sub" id="docPtSub"></span></div>
+          <div class="pane-b" id="docBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-records" hidden>
+      <div class="ws" style="grid-template-columns:minmax(0,1fr)">
+        <div class="pane">
+          <div class="pane-h"><h2 data-i="Visit records">Visit records</h2><button type="button" class="help" data-help="records" aria-expanded="false">?</button><span class="sub" data-i="Pick a date or search. Click a visit to open the prescription.">Pick a date or search. Click a visit to open the prescription.</span></div>
+          <div class="pane-b">
+            <div class="filters">
+              <div class="field"><label for="recDate" data-i="Date">Date</label><input type="date" id="recDate"></div>
+              <div class="field grow"><label for="recQ" data-i="Name, phone, complaint or diagnosis">Name, phone, complaint or diagnosis</label><input id="recQ" placeholder="Search" data-ip="Search" autocomplete="off"></div>
+              <button class="btn" id="recAll" type="button" data-i="Show all dates">Show all dates</button>
+            </div>
+            <p class="meta" id="recSub" style="margin:14px 0 0"></p>
+          </div>
+          <div class="tbl-wrap rec-wrap" style="margin-top:0">
+            <table class="rec">
+              <thead><tr><th data-i="Date">Date</th><th data-i="Serial">Serial</th><th data-i="Patient">Patient</th><th data-i="Phone">Phone</th><th data-i="Complaint">Complaint</th><th data-i="Diagnosis">Diagnosis</th><th data-i="Status">Status</th></tr></thead>
+              <tbody id="recBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="pad-scroll"><div class="pad" id="pad" role="dialog" aria-label="Prescription"></div></div>
+  <div class="pad-actions" id="padActions"></div>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<aside class="drawer" id="drawer" hidden aria-labelledby="drawerTitle" role="dialog">
+  <div class="drawer-h"><h2 id="drawerTitle" data-i="Medicine information">Medicine information</h2><button class="btn sm ghost" type="button" id="drawerClose" data-i="Close">Close</button></div>
+  <div class="drawer-b" id="drawerBody"></div>
+</aside>
+<script src="/static/i18n.js?v=__V__"></script>
+<script src="/static/app.js?v=__V__"></script>
+</body>
+</html>

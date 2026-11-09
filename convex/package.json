@@ -1,0 +1,6 @@
+{
+  "name": "kakara-pms-backups",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": { "convex": "1.49.0" }
+}

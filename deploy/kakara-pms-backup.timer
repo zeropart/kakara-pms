@@ -1,0 +1,10 @@
+[Unit]
+Description=Kakara VHP PMS backup at 02:00 Asia/Dhaka
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 Asia/Dhaka
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target
